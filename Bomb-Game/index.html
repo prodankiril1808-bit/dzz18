@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сапер-реакція</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <h1>💣 Сапер-реакція</h1>
+    <p class="subtitle">Розмінуй бомбу, якщо встигнеш!</p>
+
+    <section class="stats">
+      <div class="stat"><span>Раунд</span><strong id="round">1</strong></div>
+      <div class="stat"><span>Очки</span><strong id="score">0</strong></div>
+      <div class="stat"><span>Рекорд</span><strong id="record">0</strong></div>
+    </section>
+
+    <section class="play-area" id="playArea">
+      <div class="bomb" id="bomb">💣</div>
+      <div class="timer" id="timer">5.0</div>
+      <button id="defuseBtn" class="defuse-btn" type="button" hidden>РОЗМІНУВАТИ!</button>
+      <button id="fakeBtn" class="fake-btn" type="button">Не тисни!</button>
+    </section>
+
+    <p class="message" id="message" aria-live="polite">Натисни «Старт», щоб почати!</p>
+    <button id="startBtn" class="start-btn" type="button">▶ СТАРТ</button>
+    <p class="last-result">Останній результат: <strong id="lastResult">0</strong></p>
+  </main>
+</body>
+</html>

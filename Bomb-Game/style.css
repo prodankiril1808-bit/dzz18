@@ -1,0 +1,67 @@
+* { box-sizing: border-box; }
+body {
+  min-height: 100vh; margin: 0; padding: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Arial, sans-serif; color: #fff;
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+.game {
+  width: 100%; max-width: 600px; padding: 28px;
+  text-align: center; background: #1e293b;
+  border: 1px solid #475569; border-radius: 20px;
+  box-shadow: 0 12px 35px #0007;
+}
+h1 { margin: 0 0 8px; font-size: 30px; }
+.subtitle { margin: 0 0 24px; color: #cbd5e1; }
+.stats { display: flex; gap: 10px; margin-bottom: 20px; }
+.stat {
+  flex: 1; padding: 12px 5px; border-radius: 12px;
+  background: #334155;
+}
+.stat span { display: block; margin-bottom: 7px; color: #cbd5e1; font-size: 14px; }
+.stat strong { color: #facc15; font-size: 25px; }
+.play-area {
+  height: 300px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background: #0f172a; border: 2px solid #475569; border-radius: 15px;
+}
+.bomb { font-size: 82px; animation: shake .5s infinite; }
+.timer { margin-top: 8px; color: #f87171; font-size: 54px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.defuse-btn {
+  position: absolute; z-index: 3; transform: translate(-50%, -50%);
+  padding: 14px 18px; border: 0; border-radius: 10px;
+  color: white; background: #16a34a; font-weight: 800; cursor: pointer;
+  box-shadow: 0 0 18px #22c55e88;
+}
+.defuse-btn:hover { background: #15803d; }
+.defuse-btn[hidden] { display: none !important; }
+.fake-btn {
+  position: absolute; right: 10px; bottom: 10px; z-index: 2;
+  padding: 8px 11px; border: 0; border-radius: 8px;
+  color: white; background: #dc2626; font-weight: bold; cursor: pointer;
+}
+.message {
+  min-height: 58px; margin: 8px 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #facc15; font-weight: bold;
+}
+.start-btn {
+  width: 100%; padding: 15px; border: 0; border-radius: 10px;
+  color: white; background: #2563eb; font-size: 18px; font-weight: bold; cursor: pointer;
+}
+.start-btn:hover { background: #1d4ed8; }
+.last-result { margin: 18px 0 0; color: #cbd5e1; }
+.last-result strong { color: #4ade80; }
+.play-area.danger .bomb { animation-duration: .15s; }
+@keyframes shake {
+  0%, 100% { transform: translate(0,0) rotate(0); }
+  25% { transform: translate(2px,-2px) rotate(3deg); }
+  50% { transform: translate(-2px,2px) rotate(-3deg); }
+  75% { transform: translate(2px,2px) rotate(2deg); }
+}
+@media (max-width: 450px) {
+  .game { padding: 18px 14px; }
+  h1 { font-size: 24px; }
+  .play-area { height: 270px; }
+  .stat strong { font-size: 20px; }
+}
